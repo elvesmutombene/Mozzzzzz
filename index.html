@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - MozVendas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f3f4f6;
+    }
+    .header {
+      background: #065f46;
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .container {
+      margin-top: 20px;
+    }
+    select, .card {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .card {
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .card p {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 5px 0 0;
+    }
+    .clickable {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>MozVendas</h2>
+    <span>R$ 0K / R$ 10K</span>
+  </div>  <div class="container">
+    <select id="periodo" onchange="filtro('periodo')">
+      <option>Hoje</option>
+      <option>Ontem</option>
+      <option>Últimos 7 dias</option>
+      <option>Últimos 30 dias</option>
+      <option>Sempre</option>
+    </select><select id="produtos" onchange="filtro('produto')">
+  <option>Todos os produtos</option>
+  <option>Produto 1</option>
+  <option>Produto 2</option>
+</select>
+
+<select id="moeda" onchange="filtro('moeda')">
+  <option>Todas as moedas</option>
+  <option>MZN</option>
+  <option>USD</option>
+</select>
+
+<div class="card clickable" onclick="alert('Valor líquido atualizado!')">
+  <h3>Valor líquido</h3>
+  <p>R$ 0,00</p>
+</div>
+
+<div class="card clickable" onclick="alert('Número de vendas do período!')">
+  <h3>Vendas</h3>
+  <p>0</p>
+</div>
+
+<div class="card clickable" onclick="alert('Pagamentos por M-Pesa, E-Mola e Banco!')">
+  <h3>Meios de Pagamento</h3>
+  <p>M-Pesa | E-Mola | Banco</p>
+</div>
+
+  </div>  <script>
+    function filtro(tipo) {
+      alert('Filtro aplicado: ' + document.getElementById(tipo).value);
+    }
+  </script></body>
+</html>
